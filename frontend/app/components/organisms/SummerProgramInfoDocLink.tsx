@@ -40,7 +40,7 @@ export default function SummerProgramInfoDocLink() {
 						<p className="text-2xl font-bold py-4">
 							Your Summer Program Info Doc link will be available shortly.
 						</p>
-						<p className="text-xl py-4">Ann and Dave Consulting Staff</p>
+						<p className="text-xl py-4">Summit Consulting Staff</p>
 					</div>
 				</div>
 			}

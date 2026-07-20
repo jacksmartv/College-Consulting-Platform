@@ -7,7 +7,7 @@ export default function StaffFixView({ name }: { name: string }) {
 			<p className="text-2xl font-bold py-4">
 				Your meeting links will be available shortly.
 			</p>
-			<p className="text-xl py-4">Ann and Dave Consulting Staff</p>
+			<p className="text-xl py-4">Summit Consulting Staff</p>
 		</div>
 	</section>
 }
