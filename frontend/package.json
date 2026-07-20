@@ -42,7 +42,7 @@
 		"@playwright/test": "^1.33.0",
 		"@remix-run/dev": "^1.16.0",
 		"@types/node": "^20.1.0",
-		"@types/nprogress": "^0.2.0",
+		"@types/nprogress": "^0.2.3",
 		"@types/react": "^18.2.5",
 		"@types/react-dom": "^18.2.4",
 		"@veritem/eslint-config": "^0.0.10",
