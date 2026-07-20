@@ -1,0 +1,14 @@
+{
+	"extends": [
+		"@veritem"
+	],
+	"rules": {
+		"indent": [
+			"error",
+			"tab"
+		],
+		"no-case-declarations": 0,
+		"camelcase": 0,
+		"import/named": 0
+	}
+}

@@ -1,0 +1,25 @@
+# version: "3.7"
+services:
+  frontend:
+    image: yourdockerhub/college-consulting-platform-frontend-prod:stage
+    tty: true # docker run -t
+    #command: sh -c "npm rebuild esbuild && npm run build"
+    build:
+      context: frontend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3000:3000"
+    links:
+      - backend
+    stdin_open: true # docker run -i
+
+
+  backend:
+    image: yourdockerhub/college-consulting-platform-backend-prod:stage
+    stdin_open: true # docker run -i
+    tty: true # docker run -t
+    build:
+      context: backend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8000:8000"

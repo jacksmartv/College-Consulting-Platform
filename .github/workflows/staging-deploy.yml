@@ -1,0 +1,56 @@
+name: Staging Deploy
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #   #  - main
+  #     - staging
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+jobs:
+  push_to_registry:
+    name: push to docker hub
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the repo
+        uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Setup Docker Compose
+        uses: KengoTODA/actions-setup-docker-compose@v1.2.3
+        with:
+          version: '2.14.2' # the full version of `docker-compose` command
+      
+      - name: Loging to docker hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build Docker File
+        run: make stage-compose
+      - name: Publish Docker File
+        run: make stage-push
+      # - name: Setup tmate session
+      #   if: failure()
+      #   uses: mxschmitt/action-tmate@v3
+      #   timeout-minutes: 15
+  build:
+    name: Docker build and deploy
+    runs-on: ubuntu-latest
+    needs: push_to_registry
+    steps:
+      - name: Executing remote ssh commands using ssh key
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: "${{ secrets.HOST_DNS }}"
+          username: "${{ secrets.USERNAME }}"
+          key: "${{ secrets.EC2_SSH_KEY }}"
+          script: |
+            docker-compose -f docker-compose-stage.yml down
+            docker system prune -a -f
+            docker-compose -f docker-compose-stage.yml pull
+            docker-compose -f docker-compose-stage.yml up --no-build -d

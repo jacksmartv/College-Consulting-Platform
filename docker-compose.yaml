@@ -1,0 +1,114 @@
+# version: "3.7"
+
+services:
+  mongo:
+    # platform: linux/amd64
+    image: mongo:6
+    hostname: mongodb
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:27017:27017
+    volumes:
+      - ./mongodb:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=yourDifficultPassword
+    networks:
+      - app
+
+  # mongo-client:
+  #   image: mongoclient/mongoclient:latest
+  #   hostname: mongoclient
+  #   ports:
+  #     - 8081:3000 #Port 3000 published to 8081 on host machine 
+  #   volumes:
+  #     - clientdb:/data/db
+  #     - ./mongo-backup:/backups
+  #   depends_on:
+  #     - mongo
+  #   environment: 
+  #     - MONGOCLIENT_AUTH=true #When it's 'true' the UI requires basic auth
+  #     - MONGOCLIENT_USERNAME=admin
+  #     - MONGOCLIENT_PASSWORD=admin
+  #     - MONGOCLIENT_DEFAULT_CONNECTION_URL=mongodb://root:yourDifficultPassword@mongo:27017/admin
+  #     # Uncomment this line below when you use reverse proxy and want to reach the UI on specific path
+  #     #- ROOT_URL=https://example.com/nosqlclient
+  frontend:
+    # platform: linux/amd64
+    image: yourdockerhub/college-consulting-platform-frontend:latest
+    tty: true # docker run -t
+    #command: sh -c "pnpm install && npm rebuild esbuild && npm run dev"
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    environment:
+        - STORAGE_ACCESS_KEY_S3=${STORAGE_ACCESS_KEY_S3}
+        - STORAGE_SECRET_S3=${STORAGE_SECRET_S3}
+        - STORAGE_BUCKET_S3=${STORAGE_BUCKET_S3}
+        - STORAGE_REGION_S3=${STORAGE_REGION_S3}
+    ports:
+      - "3000:3000"
+      - "8002:8002" # for Hot-reloading
+    volumes:
+      - ./frontend:/app
+    links:
+      - backend
+    stdin_open: true # docker run -i
+    #command: ["tail", "-f", "/dev/null"]
+    depends_on:
+      - backend
+    networks:
+      - app
+
+  backend:
+    # platform: linux/amd64
+    image: yourdockerhub/college-consulting-platform-backend:latest
+    stdin_open: true # docker run -i
+    tty: true # docker run -t
+    # command: [ "cargo", "watch", "-x", "run" ]
+    build:
+      context: backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - mongo
+    environment:
+      - RUST_BACKTRACE=1
+    networks:
+      - app
+    links:
+      - mongo
+  
+  # gridfs:
+  #   platform: linux/amd64
+  #   image: yourdockerhub/college-consulting-platform-gridfs:latest
+  #   build:
+  #     context: gridfs
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "6000:6000"
+  #   depends_on:
+  #     - mongo
+  #   networks:
+  #     - app
+  #   links:
+  #     - mongo
+
+networks:
+  app:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.120.84.0/24
+
+volumes:
+  frontend:
+  backend:
+  mongodb:
+    driver: local
+  clientdb:
+    driver: local

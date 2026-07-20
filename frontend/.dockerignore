@@ -1,0 +1,10 @@
+node_modules
+.dockerignore
+Dockerfile
+Dockerfile.prod
+*.log
+.DS_Store
+.env
+/.cache
+/public/build
+/build
