@@ -1,0 +1,16 @@
+FROM rust:1.69 as builder
+
+WORKDIR /project/app
+
+COPY . .
+
+RUN cargo build --release
+
+FROM rust:1.69-slim
+
+COPY --from=builder /project/app/target/release/ ./
+COPY --from=builder /project/app/Rocket.toml .
+
+EXPOSE 8000
+
+CMD ["./backend"]

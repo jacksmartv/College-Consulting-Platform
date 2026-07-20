@@ -1,0 +1,17 @@
+[global]
+# secret_key is provided via the ROCKET_SECRET_KEY env var (see .env.example).
+# Generate one with: openssl rand -base64 64
+address = "0.0.0.0"
+
+[release]
+address = "0.0.0.0"
+log_level = "normal"
+
+[default.limits]
+data-form="50 MiB"
+file = "50 MiB"
+"file/zip" = "50 MiB"
+"file/pdf" = "50 MiB"
+forms = "20 MiB"
+json = "20 MiB"
+bytes = "20 MiB"

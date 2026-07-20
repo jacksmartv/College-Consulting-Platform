@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#nprogress .bar {
+    background: #274060 !important;
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px #274060, 0 0 5px #274060 !important;
+}
+
+#nprogress .spinner-icon {
+    border-top-color: #274060 !important;
+    border-left-color: #274060;
+}
