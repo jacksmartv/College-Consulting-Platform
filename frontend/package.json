@@ -45,7 +45,7 @@
 		"@types/nprogress": "^0.2.0",
 		"@types/react": "^18.2.5",
 		"@types/react-dom": "^18.2.4",
-		"@veritem/eslint-config": "^0.0.10",
+		"@veritem/eslint-config": "^0.0.11",
 		"eslint": "^8.40.0",
 		"npm-run-all": "^4.1.5",
 		"typescript": "^5.0.4"
