@@ -44,7 +44,7 @@ jobs:
     needs: push_to_registry
     steps:
       - name: Executing remote ssh commands using ssh key
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: "${{ secrets.HOST_DNS }}"
           username: "${{ secrets.USERNAME }}"
